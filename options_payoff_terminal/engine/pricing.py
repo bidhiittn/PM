@@ -310,3 +310,25 @@ def option_price(S, K, r, q, sigma, T, option_type: OptionType):
         from engine.american import american_price
         return american_price(S, K, r, q, sigma, T, option_type, steps=AMERICAN_TREE_STEPS)
     return bsm_price(S, K, r, q, sigma, T, option_type)
+
+
+def bsm_charm(S, K, r, q, sigma, T, option_type: OptionType):
+    """Charm = change in Delta per CALENDAR DAY as time passes (dDelta/dt / 365).
+
+    Closed form from Delta_call = e^{-qT}N(d1), Delta_put = -e^{-qT}N(-d1)
+    differentiated w.r.t. T (time to expiry); sign flipped because T shrinks
+    as days pass. Zero at/after expiry. Verified against a finite difference.
+    """
+    if option_type not in ("call", "put"):
+        raise ValueError(f"option_type must be 'call' or 'put', got {option_type!r}")
+    S_arr = np.asarray(S, dtype=float)
+    if T <= 0:
+        return np.zeros_like(S_arr)
+    sg = max(float(sigma), _MIN_SIGMA)
+    v = sg * np.sqrt(T)
+    d1 = (np.log(S_arr / K) + (r - q + 0.5 * sg * sg) * T) / v
+    dd1_dT = (r - q + 0.5 * sg * sg) / v - d1 / (2.0 * T)
+    eq = np.exp(-q * T)
+    core = eq * _npdf(d1) * dd1_dT
+    d_delta_dT = (-q * eq * ndtr(d1) + core) if option_type == "call" else (q * eq * ndtr(-d1) + core)
+    return -d_delta_dT / 365.0

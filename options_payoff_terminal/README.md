@@ -246,6 +246,12 @@ of any vendor's copyrighted UI assets, icons, logos, or exact brand color
 values. No investment-advice language anywhere in the UI — every output is
 framed as educational/simulated.
 
+## Pages
+- `/` Options payoff terminal: multi-leg P&L, Greeks (Delta/Gamma/Theta/Vega/Charm/Rho), IV and as-of scenario sliders, American-exercise toggle.
+- `/futures` Futures payoff & risk: tick-exact P&L, margin/liquidation bands, scale-in ladder, options-on-futures overlay, roll & carry analyzer.
+- `/portfolio` Portfolio: exposure, correlation, VaR/CVaR, concentration, pre-trade what-if, strategy threads.
+All data is simulated until live adapters are connected; the header badge always says so.
+
 ## Running in GitHub Codespaces / VS Code Dev Containers
 The server starts as early as the platform allows and stays up:
 - `postStartCommand` (every container start/resume) runs `scripts/start_server.sh`, before VS Code attaches.

@@ -28,3 +28,13 @@ def test_matches_scipy_stats_reference():
 
 def test_expiry_limit_is_intrinsic():
     assert np.allclose(bsm_price(S, 500.0, 0.04, 0.0, 0.3, 0.0, "put"), np.maximum(500 - S, 0))
+
+
+def test_charm_matches_finite_difference_and_edges():
+    from engine.pricing import bsm_charm, bsm_greeks
+    r, q, sg, K, T = 0.045, 0.012, 0.3, 500.0, 0.25
+    dt = 1e-5
+    for kind in ("call", "put"):
+        fd = (bsm_greeks(S, K, r, q, sg, T - dt, kind).delta - bsm_greeks(S, K, r, q, sg, T + dt, kind).delta) / (2 * dt) / 365.0
+        assert np.allclose(bsm_charm(S, K, r, q, sg, T, kind), fd, atol=1e-7)
+    assert np.all(bsm_charm(S, K, r, q, sg, 0.0, "call") == 0)

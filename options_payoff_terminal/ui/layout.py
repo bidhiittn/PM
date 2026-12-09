@@ -26,6 +26,7 @@ from engine.strategies import STRATEGY_GROUPS, Leg, build_strategy_legs
 from engine.views import VIEW_MODES, greek_curve, profit_index, view_series
 from ui import insights
 from ui.chart import build_payoff_chart_options, hover_texts
+from ui.shell import app_shell
 from ui.components import flow_row, greeks_strip, key_stats_bar, positions_sidebar, snapshot_header
 from ui.profit_table import build_profit_table_data, profit_table
 from ui.ruler import RULER_CSS, RULER_JS, build_ruler_html
@@ -127,6 +128,7 @@ def _load_state_from_dict(state: AppState, data: dict) -> None:
 def build_page(state: AppState | None = None) -> None:
     ui.add_head_html(f"<style>{GLOBAL_CSS}{RULER_CSS}</style>")
     ui.add_body_html(RULER_JS)
+    app_shell("Options")
 
     state = state or AppState()
     state.ensure_simulator()
@@ -142,10 +144,7 @@ def build_page(state: AppState | None = None) -> None:
         return wrapper
 
     # ------------------------------------------------------------------ layout
-    with ui.row().classes("gap-4"):
-        ui.link("Futures payoff & risk →", "/futures")
-        ui.link("Portfolio →", "/portfolio")
-    header_container = ui.column().classes("w-full gap-3")
+    header_container = ui.column().classes("w-full gap-3 pm-hdr")
     dialog_host = ui.element("div")
     with ui.row().classes("w-full gap-4 items-start flex-wrap lg:flex-nowrap"):
         with ui.column().classes("gap-4 flex-grow").style("min-width: 0;"):

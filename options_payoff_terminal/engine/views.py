@@ -27,11 +27,11 @@ from engine.payoff import (
     CONTRACT_MULTIPLIER, DAYS_PER_YEAR, PricedLeg, asof_payoff, expiration_payoff,
     leg_dte_years, net_entry_cost,
 )
-from engine.pricing import bsm_greeks
+from engine.pricing import bsm_charm, bsm_greeks
 
 VIEW_MODES = [
     "Profit / Loss $", "Profit / Loss %", "Contract Value", "% of Max Risk",
-    "Delta", "Gamma", "Theta", "Vega", "Rho",
+    "Delta", "Gamma", "Theta", "Vega", "Charm", "Rho",
 ]
 
 
@@ -61,7 +61,11 @@ def greek_curve(priced_legs: list[PricedLeg], S, r, q, iv_fn, spot,
             continue
         remaining = max(leg.dte_days - days_elapsed, 0.0)
         iv_now = float(iv_fn(leg.strike, spot, remaining))
-        g = bsm_greeks(S, leg.strike, r, q, iv_now, leg_dte_years(remaining), leg.kind)
+        T = leg_dte_years(remaining)
+        if greek == "charm":
+            total += w * bsm_charm(S, leg.strike, r, q, iv_now, T, leg.kind)
+            continue
+        g = bsm_greeks(S, leg.strike, r, q, iv_now, T, leg.kind)
         total += w * np.asarray(getattr(g, greek), dtype=float)
     return total
 

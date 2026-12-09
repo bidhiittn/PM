@@ -595,3 +595,13 @@ Strategy-lifecycle detection (covered call/wheel/collar/rolls), tax lots, correl
 - American exercise toggle in the options view (Advanced panel). `engine.pricing.exercise_style` is a contextvar, so concurrent sessions don't interfere; no-dividend calls use the exact closed form; 80-step CRR tree otherwise. Greeks remain European BSM.
 - `engine/lifecycle.py`: fills -> position threads; covered call / CSP / collar / protective put / wheel detection, roll credit-debit pairing, adjusted cost basis, annualized return on peak capital. Fixed thread-splitting on same-day assignment.
 - Portfolio page shows a simulated wheel thread. 189 tests passing.
+
+## Pass 6: full design + completeness pass
+- **Shared shell** (`ui/shell.py`): one header on every page (brand, Options/Futures/Portfolio tabs, data-source badge, live US market-session indicator from `engine/market_clock.py`, ET clock), compact KPI tiles/panels/tables, responsive grids (outputs-first on narrow screens, no horizontal overflow 800-2200px).
+- **Options:** Charm (delta decay/day, closed form, finite-difference verified) added to the Greek tabs; header + 12 metrics compacted into one responsive grid; American-exercise toggle (earlier pass).
+- **Futures workspace:** position inputs, scale-in/out ladder (re-averaged entry), Black-76 option-on-futures overlay (expiry + today curves), roll/term-structure analyzer (spread, carry, fair spread, mispricing, roll fees), liquidation + daily-loss bands, key-levels table. Margin deficit now shows "IN MARGIN CALL" instead of a bogus price.
+- **Portfolio workspace:** KPI strip with margin-utilization bar, delta exposure by underlying, correlation heatmap, VaR/CVaR/Sharpe/Sortino/max-drawdown, hidden-concentration (shared underlying) table, pre-trade what-if on a ledger copy, group-by positions, strategy threads. All SIMULATED and badged.
+- `engine/sim_returns.py`: deterministic one-factor return history. 202 tests passing.
+
+## Known limits / next
+Margins are placeholders; portfolio margin model is simplified; Greeks stay European BSM; skew/term-structure shock controls, current-vs-proposed roll comparison, tax lots, live adapters + staleness handling, tick-burst profiling still to do.

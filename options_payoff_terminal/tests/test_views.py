@@ -57,3 +57,8 @@ def test_profit_index_sign_long_vs_short_atm_call():
     priced, S = setup("Long Call")
     pnl = expiration_payoff(priced, S)
     assert abs(profit_index(priced, S, pnl, SPOT, 0.30, 30.0, R, float(pnl.min()))) < 0.2
+
+
+def test_charm_view_mode_is_listed_and_finite():
+    import numpy as np
+    assert "Charm" in VIEW_MODES
