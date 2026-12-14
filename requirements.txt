@@ -1,3 +1,2 @@
 pandas
-pyarrow
-requests
+lse-data
