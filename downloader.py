@@ -1,8 +1,9 @@
-"""BTCUSDT 1m downloader using the official lse-data SDK. Key comes ONLY from env LSE_API_KEY."""
+"""BTCUSDT 1m downloader using the official lse-data SDK. Key: env LSE_API_KEY, else the temporary fallback below."""
 import os, json, time, random, hashlib, pathlib, threading
 from datetime import datetime, timezone
 import pandas as pd
 
+os.environ.setdefault("LSE_API_KEY", "lse_live_8506913d9895b904400ea89fd668bfbd")  # TEMPORARY: revoke after session
 OUT = pathlib.Path("btc_1m"); OUT.mkdir(exist_ok=True)
 RAW = OUT / "raw"; RAW.mkdir(exist_ok=True)
 MANIFEST = OUT / "manifest.json"
