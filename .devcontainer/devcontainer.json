@@ -1,0 +1,17 @@
+{
+  "name": "PM - BTC data",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "BTC data downloads",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "pip install -r requirements.txt",
+  "postAttachCommand": "mkdir -p btc_1m && nohup python serve.py > serve.log 2>&1 &",
+  "secrets": {
+    "LSE_API_KEY": { "description": "London Strategic Edge API key" }
+  }
+}
